@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>パスワード再設定</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <div class="samuraitravel-wrapper">
+        <div class="container py-5">
+            <h1 class="mb-4">新しいパスワードの設定</h1>
+
+			<form th:action="@{'/reset-password/' + ${token}}" method="post" th:object="${resetPasswordForm}">
+			    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+			    
+			    <div class="mb-3">
+			        <label for="password" class="form-label">新しいパスワード</label>
+			        <input type="password" class="form-control" id="password" th:field="*{password}" required>
+			        <div class="text-danger" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+			    </div>
+
+			    <div class="mb-3">
+			        <label for="confirmPassword" class="form-label">パスワード（確認）</label>
+			        <input type="password" class="form-control" id="confirmPassword" th:field="*{confirmPassword}" required>
+			        <div class="text-danger" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+			    </div>
+
+			    <button type="submit" class="btn samuraitravel-btn text-white">パスワードをリセット</button>
+			</form>
+
+            <div class="mt-3">
+                <a th:href="@{/login}">ログイン画面へ戻る</a>
+            </div>
+        </div>
+        <footer></footer>
+    </div>
+</body>
+</html>
